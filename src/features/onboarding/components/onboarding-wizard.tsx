@@ -62,7 +62,7 @@ export function OnboardingWizard() {
           <BrandMark href="/" subtitle="Configuração inicial" />
           <Link
             href="/admin"
-            className="text-xs sm:text-sm font-semibold text-muted-foreground hover:text-foreground"
+            className="text-sm font-semibold text-muted-foreground hover:text-foreground"
           >
             Sair e continuar depois
           </Link>
@@ -81,7 +81,7 @@ export function OnboardingWizard() {
                 type="button"
                 onClick={() => setStep(item.id)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+                  "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors cursor-pointer",
                   isActive
                     ? "bg-secondary text-secondary-foreground"
                     : isDone

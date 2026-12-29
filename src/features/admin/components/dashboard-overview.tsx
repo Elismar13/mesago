@@ -92,10 +92,10 @@ export function DashboardOverview() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-heading text-2xl sm:text-[28px] leading-tight text-foreground">
+          <h1 className="font-heading text-3xl sm:text-[32px] leading-tight text-foreground">
             Visão geral
           </h1>
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="text-base text-muted-foreground mt-1">
             Acompanhe o desempenho da {DEMO_STORE.name} e os pedidos recentes.
           </p>
         </div>
@@ -121,16 +121,16 @@ export function DashboardOverview() {
           return (
             <Card key={kpi.title} className="border-border bg-card shadow-none">
               <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="font-sans text-xs font-semibold text-muted-foreground">
+                <CardTitle className="font-sans text-sm font-semibold text-muted-foreground">
                   {kpi.title}
                 </CardTitle>
-                <Icon className="size-4 text-secondary" aria-hidden="true" />
+                <Icon className="size-5 text-secondary" aria-hidden="true" />
               </CardHeader>
               <CardContent>
-                <p className="font-heading text-3xl text-foreground tabular-nums">
+                <p className="font-heading text-3xl sm:text-4xl text-foreground tabular-nums">
                   {kpi.value}
                 </p>
-                <p className="text-xs text-muted-foreground mt-1">{kpi.meta}</p>
+                <p className="text-sm text-muted-foreground mt-1.5">{kpi.meta}</p>
               </CardContent>
             </Card>
           );
@@ -149,17 +149,17 @@ export function DashboardOverview() {
                 href={action.href}
                 className="group flex items-center justify-between gap-4 rounded-lg border border-border bg-card p-4 hover:border-primary transition-colors"
               >
-                <div className="flex items-center gap-3 min-w-0">
+                <div className="flex items-center gap-3.5 min-w-0">
                   <span
-                    className={`flex size-10 shrink-0 items-center justify-center rounded-md ${action.tone}`}
+                    className={`flex size-11 shrink-0 items-center justify-center rounded-md ${action.tone}`}
                   >
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-foreground truncate">
+                    <p className="text-base font-semibold text-foreground truncate">
                       {action.title}
                     </p>
-                    <p className="text-xs text-muted-foreground truncate">
+                    <p className="text-sm text-muted-foreground truncate">
                       {action.description}
                     </p>
                   </div>

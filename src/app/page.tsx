@@ -59,11 +59,11 @@ export default function HomePage() {
       <header className="border-b border-border bg-card">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
           <BrandMark href="/" subtitle="Seu negócio, sua loja, suas vendas." />
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" render={<Link href="/auth" />}>
+          <div className="flex items-center gap-3">
+            <Button variant="outline" render={<Link href="/auth" />}>
               Entrar
             </Button>
-            <Button size="sm" render={<Link href="/admin" />}>
+            <Button render={<Link href="/admin" />}>
               Abrir painel
             </Button>
           </div>

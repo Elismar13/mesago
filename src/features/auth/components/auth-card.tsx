@@ -46,11 +46,11 @@ export function AuthScreen() {
             </p>
           </div>
 
-          <ul className="space-y-2.5 text-sm">
+          <ul className="space-y-3 text-base">
             {BENEFITS.map((benefit) => (
               <li key={benefit} className="flex items-center gap-2.5">
                 <CheckCircle2
-                  className="size-4 text-primary shrink-0"
+                  className="size-5 text-primary shrink-0"
                   aria-hidden="true"
                 />
                 <span>{benefit}</span>

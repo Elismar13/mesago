@@ -44,18 +44,18 @@ function SidebarContent({ pathname }: { pathname: string }) {
           <BrandMark href="/admin" subtitle="Painel do lojista" />
         </div>
 
-        <div className="rounded-lg border border-border bg-muted/60 p-3">
+        <div className="rounded-lg border border-border bg-muted/60 p-3.5">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-sm font-semibold text-foreground truncate">
+            <p className="text-[15px] font-semibold text-foreground truncate">
               {DEMO_STORE.name}
             </p>
             <StatusBadge
               label={DEMO_STORE.isPublished ? "Ativa" : "Rascunho"}
               tone={DEMO_STORE.isPublished ? "success" : "warning"}
-              className="px-2 py-0.5 text-[11px]"
+              className="px-2.5 py-0.5 text-xs"
             />
           </div>
-          <p className="font-mono text-xs text-muted-foreground mt-1 truncate">
+          <p className="font-mono text-[13px] text-muted-foreground mt-1 truncate">
             {DEMO_STORE.subdomain}
           </p>
         </div>
@@ -73,18 +73,18 @@ function SidebarContent({ pathname }: { pathname: string }) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
+                  "flex items-center justify-between rounded-md px-3.5 py-3 text-[15px] font-medium transition-colors",
                   isActive
                     ? "bg-secondary text-secondary-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
-                <span className="flex items-center gap-2.5">
-                  <Icon className="size-4 shrink-0" aria-hidden="true" />
+                <span className="flex items-center gap-3">
+                  <Icon className="size-[18px] shrink-0" aria-hidden="true" />
                   <span>{item.label}</span>
                 </span>
                 {item.badge ? (
-                  <Badge className="h-5 min-w-5 rounded-full bg-primary text-primary-foreground px-1.5 font-mono text-[11px] tabular-nums">
+                  <Badge className="h-5.5 min-w-5.5 rounded-full bg-primary text-primary-foreground px-1.5 font-mono text-xs tabular-nums">
                     {item.badge}
                   </Badge>
                 ) : null}
@@ -98,7 +98,7 @@ function SidebarContent({ pathname }: { pathname: string }) {
         <Separator />
         <Link
           href={`/loja/${DEMO_STORE.slug}`}
-          className="flex items-center justify-between rounded-md border border-border bg-card px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-muted transition-colors"
+          className="flex items-center justify-between rounded-md border border-border bg-card px-3.5 py-3 text-[15px] font-semibold text-foreground hover:bg-muted transition-colors"
         >
           <span>Ver loja pública</span>
           <ExternalLink className="size-4 text-muted-foreground" aria-hidden="true" />

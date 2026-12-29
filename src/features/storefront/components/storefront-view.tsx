@@ -85,7 +85,7 @@ export function StorefrontView() {
         <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
           <Link
             href="/admin"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             Voltar ao painel
@@ -94,12 +94,12 @@ export function StorefrontView() {
           <Sheet>
             <SheetTrigger
               render={
-                <Button variant="secondary" size="sm" className="gap-2" />
+                <Button variant="secondary" className="gap-2" />
               }
             >
               <ShoppingBag className="size-4" aria-hidden="true" />
               <span>Sacola</span>
-              <Badge className="h-5 min-w-5 rounded-full bg-primary text-primary-foreground px-1.5 font-mono text-[11px] tabular-nums">
+              <Badge className="h-5.5 min-w-5.5 rounded-full bg-primary text-primary-foreground px-1.5 font-mono text-xs tabular-nums">
                 {totalItems}
               </Badge>
             </SheetTrigger>
@@ -193,21 +193,21 @@ export function StorefrontView() {
             </div>
           </div>
           <CardContent className="pt-5 space-y-4">
-            <p className="text-sm text-muted-foreground max-w-2xl">
+            <p className="text-base text-muted-foreground max-w-2xl">
               {DEMO_STORE.description}
             </p>
             <Separator />
-            <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
+            <div className="flex flex-wrap gap-5 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="size-3.5 text-secondary" aria-hidden="true" />
+                <Clock className="size-4 text-secondary" aria-hidden="true" />
                 {DEMO_STORE.openingHours}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="size-3.5 text-secondary" aria-hidden="true" />
+                <MapPin className="size-4 text-secondary" aria-hidden="true" />
                 {DEMO_STORE.address}
               </span>
               <span className="inline-flex items-center gap-1.5 font-mono">
-                <Phone className="size-3.5 text-secondary" aria-hidden="true" />
+                <Phone className="size-4 text-secondary" aria-hidden="true" />
                 {DEMO_STORE.whatsapp}
               </span>
             </div>
@@ -218,13 +218,13 @@ export function StorefrontView() {
         <div
           role="tablist"
           aria-label="Categorias do cardápio"
-          className="flex flex-wrap gap-2"
+          className="flex flex-wrap gap-2.5"
         >
           <button
             type="button"
             onClick={() => setSelectedCategory("all")}
             className={cn(
-              "rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+              "rounded-full px-5 py-2 text-sm font-semibold transition-colors cursor-pointer",
               selectedCategory === "all"
                 ? "bg-secondary text-secondary-foreground"
                 : "bg-card border border-border text-foreground hover:bg-muted"
@@ -238,7 +238,7 @@ export function StorefrontView() {
               type="button"
               onClick={() => setSelectedCategory(category.id)}
               className={cn(
-                "rounded-full px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer",
+                "rounded-full px-5 py-2 text-sm font-semibold transition-colors cursor-pointer",
                 selectedCategory === category.id
                   ? "bg-secondary text-secondary-foreground"
                   : "bg-card border border-border text-foreground hover:bg-muted"
@@ -258,23 +258,22 @@ export function StorefrontView() {
             >
               <CardHeader className="pb-2">
                 <div className="flex items-start justify-between gap-2">
-                  <CardTitle className="font-sans text-base font-semibold">
+                  <CardTitle className="font-sans text-lg font-semibold">
                     {product.name}
                   </CardTitle>
                   {!product.isAvailable ? (
                     <StatusBadge label="Esgotado" tone="error" />
                   ) : null}
                 </div>
-                <CardDescription className="text-xs leading-relaxed">
+                <CardDescription className="text-sm leading-relaxed">
                   {product.description}
                 </CardDescription>
               </CardHeader>
-              <CardFooter className="flex items-center justify-between pt-2">
-                <span className="font-semibold text-base tabular-nums">
+              <CardFooter className="flex items-center justify-between pt-3">
+                <span className="font-semibold text-lg tabular-nums">
                   {formatBRL(product.priceCents)}
                 </span>
                 <Button
-                  size="sm"
                   disabled={!product.isAvailable}
                   onClick={() => addToCart(product)}
                 >
