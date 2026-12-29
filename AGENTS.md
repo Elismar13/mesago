@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## MesaGo — AI-Driven Development Guide
+
+- **Architecture**: Feature-first App Router structure. Keep `src/app/` routes thin; place domain logic and UI slices in `src/features/<domain>/`, shared domain models in `src/domain/`, and reusable brand components in `src/components/shared/`.
+- **Component Framework**: `shadcn/ui` (`base-nova` style, Tailwind v4 CSS variables in `src/app/globals.css`). Always compose from `src/components/ui/` before creating custom primitives.
+- **Design System**: Follow `docs/design-system.md` (Warm Cream `#F8F5EF`, MesaGo Orange `#E76F36`, Deep Green `#26352E`, Alata + Instrument Sans + Spline Sans Mono).
+- **Copy & Formatting**: UI copy is in `pt-BR` (sentence case, clear action verbs). Format currency with `formatBRL()` and apply `tabular-nums` to prices, counters, and `#MG-XXXX` order codes.
+- **Docs**: See `docs/architecture.md`, `docs/design-system.md`, and `docs/ai-workflow.md`.

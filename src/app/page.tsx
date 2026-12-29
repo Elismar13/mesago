@@ -1,68 +1,126 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  LayoutDashboard,
+  LogIn,
+  Sparkles,
+  Store,
+} from "lucide-react";
+import { BrandMark } from "@/components/shared/brand-mark";
+import { StatusBadge } from "@/components/shared/status-badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { DEMO_STORE } from "@/domain/mock-data";
 
-export default function Home() {
+const WORKSPACE_ROUTES = [
+  {
+    href: "/admin",
+    title: "Painel administrativo",
+    description:
+      "KPIs do dia, atalhos rápidos, pedidos recentes, produtos, categorias e personalização.",
+    icon: LayoutDashboard,
+    badge: "Lojista",
+  },
+  {
+    href: `/loja/${DEMO_STORE.slug}`,
+    title: "Prévia da loja pública",
+    description:
+      "Vitrine da Forneria Bela Vista com filtros de categoria, cardápio e sacola interativa.",
+    icon: Store,
+    badge: "Vitrine",
+  },
+  {
+    href: "/auth",
+    title: "Autenticação",
+    description:
+      "Fluxo de entrada e criação de conta para novos estabelecimentos.",
+    icon: LogIn,
+    badge: "Acesso",
+  },
+  {
+    href: "/onboarding",
+    title: "Onboarding em 6 etapas",
+    description:
+      "Wizard guiado para configurar nome, contato, imagens, paleta e entrega.",
+    icon: Sparkles,
+    badge: "Wizard",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="min-h-screen bg-background flex flex-col">
+      <header className="border-b border-border bg-card">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+          <BrandMark href="/" subtitle="Seu negócio, sua loja, suas vendas." />
+          <div className="flex items-center gap-2">
+            <Button variant="outline" size="sm" render={<Link href="/auth" />}>
+              Entrar
+            </Button>
+            <Button size="sm" render={<Link href="/admin" />}>
+              Abrir painel
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-12 space-y-10">
+        <section className="space-y-4 max-w-2xl">
+          <StatusBadge label="Base Next.js + shadcn/ui pronta" tone="success" />
+          <h1 className="font-heading text-3xl sm:text-[40px] leading-[1.15] text-foreground">
+            Seu negócio, sua loja, suas vendas.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-base text-muted-foreground leading-relaxed">
+            Estrutura inicial do <strong>MesaGo</strong> configurada para
+            desenvolvimento orientado a IA com App Router, tokens semânticos do
+            Stitch e componentes <strong>shadcn/ui</strong>.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        </section>
+
+        <section
+          aria-label="Módulos iniciais"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2"
+        >
+          {WORKSPACE_ROUTES.map((route) => {
+            const Icon = route.icon;
+            return (
+              <Link key={route.href} href={route.href} className="group">
+                <Card className="h-full border-border bg-card shadow-none group-hover:border-primary transition-colors">
+                  <CardHeader className="flex flex-row items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <span className="flex size-10 items-center justify-center rounded-md bg-primary-soft text-on-primary-soft">
+                        <Icon className="size-5" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <CardTitle className="font-heading text-lg">
+                          {route.title}
+                        </CardTitle>
+                        <span className="font-mono text-[11px] text-muted-foreground">
+                          {route.href}
+                        </span>
+                      </div>
+                    </div>
+                    <ArrowRight
+                      className="size-4 text-muted-foreground group-hover:text-primary transition-colors"
+                      aria-hidden="true"
+                    />
+                  </CardHeader>
+                  <CardContent>
+                    <CardDescription className="text-sm">
+                      {route.description}
+                    </CardDescription>
+                  </CardContent>
+                </Card>
+              </Link>
+            );
+          })}
+        </section>
       </main>
     </div>
   );
